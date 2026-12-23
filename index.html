@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Registro de pavos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a81f17"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Anton;src:url(f/anton.woff2) format("woff2");font-display:swap}@font-face{font-family:Archivo;src:url(f/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d100d);--ink:light-dark(#2a1410,#fbeee6);--mut:light-dark(#6d524b,#cbb0a5);--card:light-dark(#fff,#2b1915);--line:light-dark(#e2d3cc,#50352d);--red:light-dark(#a81f17,#8e1c15);--tag:#ffc72e;--btn:light-dark(#a81f17,#ffc72e);--btnink:light-dark(#fff,#2a1410);--debt:light-dark(#a81f17,#ff9d8c);--soft:light-dark(#fbf1ec,#38211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+h1,h2,p{margin:0}h1{font:400 34px/1.05 Anton,Impact,sans-serif}h2{font:400 26px/1.1 Anton,Impact,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:8px;background:transparent;font-weight:600;cursor:pointer}
+button.main{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+.tag{background:var(--tag);color:#2a1410;font-family:Anton,Impact,sans-serif;line-height:1;text-align:center;border-radius:8px;position:relative}
+.tag::before{content:"";position:absolute;top:8px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--hole,var(--card))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--red);color:#fff;padding-block:22px 18px}
+.ht{display:flex;justify-content:space-between;align-items:center;gap:12px}.ht button{border-color:#fff}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.sum b{display:block;font:400 clamp(22px,6.4vw,38px)/1.1 Anton,Impact,sans-serif;white-space:nowrap}
+.sum span{font-size:14px}
+</style>
+<header><div class="wrap"><div class="ht"><h1>Registro de pavos</h1><button id="mas">Más</button></div>
+<div class="sum"><div><b id="s1">–</b><span>no entregados</span></div><div><b id="s2">–</b><span>por cobrar</span></div><div><b id="s3">–</b><span>latas prestadas</span></div></div></div></header>
+
+<style>
+.tools{padding-block:14px 6px;display:grid;gap:10px}
+input[type=text],input[type=search],input[type=datetime-local],textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:3px}
+#chips button{flex:none;border-radius:22px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tabs button{min-height:60px;padding:6px 2px;font-size:15px;line-height:1.2}#tabs b{display:block;font-size:19px}
+.est{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;background:var(--tag);color:#2a1410;margin-block:3px}.done .est{background:var(--ink);color:var(--bg)}
+:is(#tabs,#chips) [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;padding-block:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.top{display:grid;grid-template-columns:68px minmax(0,1fr) 76px;gap:12px}
+.top .tag{font-size:30px;padding:28px 2px 10px;align-self:start}
+.top .tag.big{font-size:22px}
+.name{font-weight:700;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+.pic{width:76px;height:76px;border-radius:8px;border:0;padding:0;background:var(--soft);overflow:hidden;display:grid;place-items:center;color:var(--mut)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:52px}
+.pay{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:8px 12px}
+.pay b.debt{color:var(--debt)}
+.acts{display:flex;gap:8px;margin-top:auto}.acts button{flex:1;padding-inline:8px}
+.done .tag{opacity:.55}
+#msg{padding:36px 0;max-width:46ch}#msg h2{margin-bottom:8px}
+#stale{color:var(--debt);font-size:15px}
+.fab{position:fixed;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1.5px solid var(--line);z-index:2}
+.fab button{display:block;width:100%;max-width:520px;margin:auto;min-height:54px;font-size:18px}
+</style>
+<main class="wrap">
+<div class="tools"><input type="search" id="q" placeholder="Buscar por nombre o número" aria-label="Buscar por nombre o número" autocomplete="off"><div id="tabs"></div><div id="chips"></div><button id="inst" class="main" hidden>Instalar en este celular</button><p id="stale" hidden>La lista tarda en cargar.</p></div>
+<div id="msg"><h2>Cargando…</h2></div>
+<div id="list"></div>
+</main>
+<div class="fab"><button class="main" id="new" disabled>Registrar uno nuevo</button></div>
+
+<style>
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0;width:min(560px,100vw);max-height:94dvh}
+dialog::backdrop{background:#1a0a07b3}
+.in{padding:18px 16px;display:grid;gap:16px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:600;padding:0;margin-bottom:6px;display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg label{position:relative;display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 4px;border:1.5px solid var(--line);border-radius:8px;font-weight:600;line-height:1.15;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg label:has(:focus-visible){outline:3px solid #2f7de1;outline-offset:2px}
+.seg svg{width:38px}.seg.dos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#otroBox{margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--tag);color:#2a1410;border-radius:8px;padding:10px 14px;font-weight:600}
+.tot b{font:400 28px/1.1 Anton,Impact,sans-serif}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600;cursor:pointer}.ck input{width:26px;height:26px;flex:none;accent-color:#a81f17}
+.ph{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ph img{width:88px;height:88px;object-fit:cover;border-radius:8px}
+.file{position:relative;display:inline-grid;place-items:center;min-height:48px;padding:8px 16px;border:1.5px dashed var(--mut);border-radius:8px;font-weight:600}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.file:has(:focus-visible){outline:3px solid #2f7de1}
+.err{color:var(--debt);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1 1 140px}
+.in>.main{min-height:54px;font-size:18px}
+#ok .in{justify-items:center;text-align:center}#ok .tag{font-size:110px;padding:46px 34px 22px;--hole:var(--bg)}#ok .tag::before{width:20px;height:20px;margin-left:-10px;top:14px}#ok .row{width:100%}
+#foto{width:auto;max-width:96vw;background:#000}#foto img{display:block;max-width:100%;max-height:80dvh;margin:auto}#foto button{width:100%;border:0;color:#fff}
+#toast{position:fixed;top:auto;border:0;left:16px;right:16px;bottom:96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600;z-index:5}
+</style>
+
+<dialog id="form" aria-labelledby="ft"><form class="in" id="f" novalidate>
+<div class="hd"><h2 id="ft">Registrar</h2><button type="button" data-x>Cerrar</button></div>
+<div><label class="lb" for="nombre">Nombre del dueño</label><input type="text" id="nombre" autocomplete="off" autocapitalize="words" maxlength="80"></div>
+<fieldset><legend>¿Qué trae?</legend><div class="seg" id="tipos"></div><div id="otroBox" hidden><label class="lb" for="otro">¿Qué es?</label><input type="text" id="otro" maxlength="40" autocomplete="off" placeholder="Pato, cordero, lechón"></div></fieldset>
+<div class="two"><div><label class="lb" for="kg">Peso (kg)</label><input type="text" id="kg" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><div><label class="lb" for="precio">Precio por kg (S/)</label><input type="text" id="precio" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div class="tot"><span>Total</span><b id="total">S/ 0.00</b></div>
+<fieldset><legend>¿Cuánto dejó?</legend><div class="seg">
+<label><input type="radio" name="pago" value="nada" id="p-nada" checked>No dejó nada</label><label><input type="radio" name="pago" value="parte" id="p-parte">Dejó una parte</label><label><input type="radio" name="pago" value="todo" id="p-todo">Pagó todo</label></div></fieldset>
+<div id="parte" hidden><label class="lb" for="monto">Dinero que dejó (S/)</label><input type="text" id="monto" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+<fieldset><legend>¿En qué lo trajo?</legend><div class="seg dos">
+<label><input type="radio" name="en" value="Olla" id="e-olla" checked>Olla</label><label><input type="radio" name="en" value="Bandeja redonda" id="e-redonda">Bandeja redonda</label><label><input type="radio" name="en" value="Bandeja cuadrada" id="e-cuadrada">Bandeja cuadrada</label><label><input type="radio" name="en" value="Tina" id="e-tina">Tina</label></div></fieldset>
+<fieldset><legend>Aparte, ¿se le prestó una lata?</legend><div class="seg"><label><input type="radio" name="lata" value="no" id="nolata" checked>No</label><label><input type="radio" name="lata" value="si" id="lata">Sí, se le prestó</label></div><label class="ck" id="devL" hidden><input type="checkbox" id="devuelta">Ya devolvió la lata</label></fieldset>
+<div id="phBox"><span class="lb">Foto</span><div class="ph"><img id="prev" alt="Foto elegida" hidden><span class="file"><span id="phT">Tomar o elegir foto</span><input type="file" id="archivo" accept="image/*" aria-label="Tomar o elegir foto"></span><button type="button" id="sinFoto" hidden>Quitar</button></div></div>
+<div><label class="lb" for="hora">Hora en que lo trajo</label><p class="mut" id="ahora">Se pone sola al guardar. <button type="button" id="otraHora">Poner otra hora</button></p><input type="datetime-local" id="hora" hidden></div>
+<div><label class="lb" for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" autocomplete="off" placeholder="Celular, color de la olla, a qué hora lo recoge"></div>
+<p class="err" id="fe" role="alert" hidden></p>
+<button class="main" id="save">Guardar y dar número</button>
+<button type="button" id="del" hidden>Eliminar registro</button>
+</form></dialog>
+
+<dialog id="caja" aria-labelledby="ct"><form class="in" id="cf" novalidate>
+<div class="hd"><h2 id="ct"></h2><button type="button" data-x>Cerrar</button></div>
+<p id="cd"></p>
+<div id="cobro"><label class="lb" for="recibo">Dinero que recibes ahora (S/)</label><input type="text" id="recibo" inputmode="decimal" autocomplete="off"><p class="mut" id="queda"></p></div>
+<label class="ck" id="clata"><input type="checkbox" id="cdev">Devolvió la lata</label>
+<p class="err" id="ce" role="alert" hidden></p><button class="main" id="cok"></button></form></dialog>
+
+<dialog id="ok" aria-labelledby="okt"><div class="in"><h2 id="okt">Pega este número</h2><div class="tag" id="okn"></div><p id="okd"></p><div class="row"><button id="mismo">Otro del mismo dueño</button><button class="main" data-x>Listo</button></div></div></dialog>
+<dialog id="foto" aria-label="Foto"><img alt="Foto del pedido"><button data-x>Cerrar</button></dialog>
+<dialog id="menu" aria-labelledby="mt"><div class="in"><div class="hd"><h2 id="mt">Más opciones</h2><button data-x>Cerrar</button></div>
+<p>La lista y las fotos se guardan solo en este celular. Saca una copia al terminar el día, por si se pierde o se borra.</p>
+<button id="copia" class="main">Guardar copia</button><button id="resumen">Enviar lista por WhatsApp</button>
+<span class="file"><span>Recuperar desde una copia</span><input type="file" id="traer" accept=".json,.txt,application/json,text/plain" aria-label="Recuperar desde una copia"></span>
+<p class="mut" id="comoInst">Para instalarla en iPhone: abre este link en Safari, toca Compartir y luego «Agregar a inicio».</p></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+
+<script>
+/* Todo se guarda en este celular (IndexedDB). Esta parte reemplaza a la nube y el resto de la app no cambia. */
+const Local=(()=>{
+ let D,oy=null;const mem=new Map(),url=new Map(),canal='BroadcastChannel'in self?new BroadcastChannel('pavos'):null;
+ const fin=t=>new Promise((s,n)=>{t.oncomplete=()=>s();t.onerror=t.onabort=()=>n(t.error||{code:'local'})});
+ const corre=(st,f)=>{const t=D.transaction(st,'readwrite');f(t);return fin(t)};
+ const pide=q=>new Promise((s,n)=>{q.onsuccess=()=>s(q.result);q.onerror=()=>n(q.error)});
+ const lee=async()=>{const t=D.transaction(['docs','fotos']),[k,v,fk,fv]=await Promise.all([pide(t.objectStore('docs').getAllKeys()),pide(t.objectStore('docs').getAll()),pide(t.objectStore('fotos').getAllKeys()),pide(t.objectStore('fotos').getAll())]);
+  mem.clear();k.forEach((x,i)=>mem.set(x,v[i]));fk.forEach((x,i)=>{if(!url.has(x))url.set(x,URL.createObjectURL(fv[i]))})};
+ const avisa=(otros=true)=>{oy?.({docs:[...mem].filter(([k])=>k.startsWith('pedidos/')).map(([k,v])=>({id:k.slice(8),data:()=>v})),metadata:{fromCache:false}});if(otros)canal?.postMessage(1)};
+ if(canal)canal.onmessage=async()=>{if(D){await lee();avisa(false)}};
+ const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ const pon=async(p,v)=>{await corre('docs',t=>t.objectStore('docs').put(v,p));mem.set(p,v);avisa()};
+ const doc=p=>({id:p.split('/').pop(),acquire:async()=>({acquired:true}),
+  get:async()=>{const v=await pide(D.transaction('docs').objectStore('docs').get(p));return{exists:!!v,data:()=>v}},
+  set:v=>pon(p,v),update:async u=>{const v=(await doc(p).get()).data();if(!v)throw{code:'local'};return pon(p,{...v,...u})},
+  delete:async()=>{await corre('docs',t=>t.objectStore('docs').delete(p));mem.delete(p);avisa()}});
+ const db={doc,collection:c=>({doc:()=>doc(c+'/'+id()),onSnapshot:f=>{oy=f;avisa(false)}})};
+ const assets={upload:async b=>{const i=id();await corre('fotos',t=>t.objectStore('fotos').put(b,i));url.set(i,URL.createObjectURL(b));return{id:i}},
+  delete:async i=>{await corre('fotos',t=>t.objectStore('fotos').delete(i));URL.revokeObjectURL(url.get(i));url.delete(i)}};
+ const abre=async()=>{const q=indexedDB.open('pavos',1);q.onupgradeneeded=()=>{q.result.createObjectStore('docs');q.result.createObjectStore('fotos')};D=await pide(q);await lee();navigator.storage?.persist?.().catch(()=>{});return db};
+ const saca=async()=>{const t=D.transaction('fotos').objectStore('fotos'),[k,v]=await Promise.all([pide(t.getAllKeys()),pide(t.getAll())]),fotos={};
+  for(let i=0;i<k.length;i++)fotos[k[i]]=await new Promise((s,n)=>{const f=new FileReader();f.onload=()=>s(f.result);f.onerror=n;f.readAsDataURL(v[i])});
+  return JSON.stringify({app:'pavos',v:1,cuando:Date.now(),docs:Object.fromEntries(mem),fotos})};
+ // recuperar agrega lo que falta y no pisa lo que ya está en el celular
+ const mete=async txt=>{const c=JSON.parse(txt);if(c.app!=='pavos'||typeof c.docs!=='object')throw 0;await lee();let n=0;const usados=new Set([...mem].filter(([k])=>k.startsWith('pedidos/')).map(([,v])=>v.numero));let choque=0;
+  const nuevos=Object.entries(c.docs).filter(([k,v])=>/^pedidos\/[\w-]+$/.test(k)&&v&&Number(v.numero)>0&&!mem.has(k));
+  const fotos=[];for(const[,v]of nuevos){const u=v.foto&&c.fotos?.[v.foto];if(typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u)){const b=atob(u.split(',')[1]);fotos.push([v.foto,new Blob([Uint8Array.from(b,x=>x.charCodeAt(0))],{type:u.slice(5,u.indexOf(';'))})])}}
+  const max=Math.max(0,Number(mem.get('contador/numero')?.n)||0,...nuevos.map(([,v])=>Number(v.numero)));
+  await corre(['docs','fotos'],t=>{for(const[k,v]of nuevos){t.objectStore('docs').put(v,k);n++;if(usados.has(v.numero))choque++}t.objectStore('docs').put({n:max},'contador/numero');for(const[i,b]of fotos)t.objectStore('fotos').put(b,i)});
+  await lee();avisa();return{n,choque}};
+ return{abre,assets,saca,mete,foto:i=>url.get(i)||''}})();
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100,num=v=>Number(v)||0;
+const soles=n=>'S/ '+num(n).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const leer=s=>{s=s.trim().replace(',','.');return /^\d*\.?\d+$|^\d+\.$/.test(s)?Number(s):NaN};
+const total=d=>r2(num(d.kg)*num(d.precio)),saldo=d=>Math.max(0,r2(total(d)-num(d.pagado)));
+const conLata=d=>!!d.lata&&!d.devuelta;
+const fecha=t=>{const d=new Date(num(t)),h=new Date(),y=new Date();y.setDate(y.getDate()-1);const dia=d.toDateString()===h.toDateString()?'hoy':d.toDateString()===y.toDateString()?'ayer':d.toLocaleDateString('es-PE',{day:'numeric',month:'short'});return dia+', '+d.toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'})};
+const aLocal=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const svg=p=>'<svg viewBox="0 0 48 36" fill="currentColor" aria-hidden="true">'+p+'</svg>';
+const ICO={
+Pavo:svg('<path opacity=".45" d="M20 26C6 26 4 14 9 8c3-4 7-3 8-1 1-4 6-5 9-2 3 2 3 5 2 7z"/><path d="M12 22c0-7 7-10 13-8 4 1 6-1 6-5 0-5 8-6 9-1l4 3-4 1c0 4 0 18-14 18-8 0-14-3-14-8z"/><path d="M22 29h2v5h-2zM28 29h2v5h-2z"/>'),
+Chancho:svg('<path d="M8 17c0-7 7-10 16-10 3 0 6 0 8 1l5-4 0 6c2 1 3 3 4 5h4v7h-4c-2 3-4 4-6 5v6h-5v-5H18v5h-5v-7c-3-2-5-5-5-9z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 17c-5 0-5-6-1-5"/>'),
+Pollo:svg('<path d="M8 10c4 4 9 5 15 4 5-1 5-10 11-10 4 0 6 3 6 6l5 2-5 2c0 9-6 15-15 15C15 29 8 22 8 10z"/><path d="M31 5c0-3 3-3 3-1 1-2 4-1 3 2zM22 28h2v6h-2zM28 28h2v6h-2z"/>'),
+Otros:svg('<path d="M22 5h4v3c9 1 14 7 14 14H8C8 15 13 9 22 8z"/><path d="M4 24h40v3c0 3-2 5-5 5H9c-3 0-5-2-5-5z"/>')};
+const que=d=>d.tipo==='Otros'?d.otro||'Otros':d.tipo;
+$('tipos').innerHTML=Object.keys(ICO).map((t,i)=>`<label><input type="radio" name="tipo" value="${t}" id="t-${t}" ${i?'':'checked'}>${ICO[t]}${t}</label>`).join('');
+const radio=n=>document.querySelector(`[name=${n}]:checked`)?.value,pon=(n,v)=>document.getElementsByName(n).forEach(x=>x.checked=x.value===v);
+
+let db,assets,rows=[],listo=false,filtro='todos',ed=null,caja=null,ultimo='',blob=null,quitar=false,ocupado=false,tt;
+const yo='t'+Math.random().toString(36).slice(2);
+const F={todos:['Todos',()=>true],pend:['No entregados',d=>!d.entregado],ent:['Entregados',d=>d.entregado],deben:['Deben',d=>saldo(d)>0],lata:['Con lata',conLata]};
+const toast=m=>{const t=$('toast');t.textContent=m;t.hidePopover?.();t.showPopover?.();clearTimeout(tt);tt=setTimeout(()=>t.hidePopover?.(),4500)};
+const espera=(p,ms=15e3)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n({code:'timeout'}),ms))]);
+const fallo=e=>e?.name==='QuotaExceededError'?'El celular no tiene espacio. Borra algo y vuelve a tocar.':'No se pudo guardar. Toca de nuevo.';
+
+const tarjeta=d=>{const s=saldo(d),n=esc(d.numero);return `<article class="card ${d.entregado?'done':''}"><div class="top"><div class="tag ${n.length>3?'big':''}">${n}</div><div><div class="name">${esc(d.nombre)}</div><span class="est">${d.entregado?'Entregado':'No entregado'}</span><div>${esc(que(d))}, ${num(d.kg)} kg × ${soles(d.precio)}</div><div class="mut">Llegó ${fecha(d.llego)}</div><div class="mut">${d.en==='Otro'?'Otro recipiente':'En '+esc(d.en).toLowerCase()}${d.lata?(d.devuelta?', lata devuelta':', <b>lata prestada</b>'):''}</div>${d.nota?`<div class="mut">${esc(d.nota)}</div>`:''}</div>${d.foto?`<button class="pic" data-a="foto" data-id="${esc(d.id)}" aria-label="Ver foto"><img loading="lazy" alt="" src="${esc(Local.foto(d.foto))}"></button>`:`<div class="pic">${ICO[d.tipo]||''}</div>`}</div>
+<div class="pay"><span>Total ${soles(total(d))}</span>${s>0?`<b class="debt">${num(d.pagado)>0?'Dejó '+soles(d.pagado)+', debe ':'No dejó nada, debe '}${soles(s)}</b>`:'<b>Pagó todo</b>'}</div>
+${d.entregado?`<div class="mut">Entregado ${fecha(d.entregadoA)}</div>`:''}
+<div class="acts">${d.entregado?`<button data-a="volver" data-id="${esc(d.id)}">Deshacer entrega</button>`:`<button class="main" data-a="entregar" data-id="${esc(d.id)}">Entregar</button>`}${s>0||(d.entregado&&conLata(d))?`<button data-a="cobrar" data-id="${esc(d.id)}">${s>0?'Cobrar':'Recibir lata'}</button>`:''}<button data-a="editar" data-id="${esc(d.id)}">Editar</button></div></article>`};
+
+function pinta(){
+ if(!listo)return;
+ $('s1').textContent=rows.filter(F.pend[1]).length;$('s2').textContent=soles(rows.reduce((a,d)=>a+saldo(d),0));$('s3').textContent=rows.filter(conLata).length;
+ const ch=Object.entries(F).map(([k,[t,f]])=>`<button data-f="${k}" aria-pressed="${k===filtro}">${t} <b>${rows.filter(f).length}</b></button>`);$('tabs').innerHTML=ch.slice(0,3).join('');$('chips').innerHTML=ch.slice(3).join('');
+ const lim=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=lim($('q').value.trim());
+ // al buscar se mira en todos, para no perder uno ya entregado
+ let v=q?rows.filter(d=>/^\d+$/.test(q)?String(d.numero).startsWith(q)||lim(d.nota).includes(q):lim(d.nombre+' '+que(d)+' '+(d.nota||'')).includes(q)):rows.filter(F[filtro][1]);
+ v=[...v].sort((a,b)=>(String(b.numero)===q)-(String(a.numero)===q)||num(b.numero)-num(a.numero));
+ $('list').innerHTML=v.map(tarjeta).join('');
+ $('msg').hidden=!!v.length;
+ if(!v.length)$('msg').innerHTML=rows.length?'<h2>Nada por aquí</h2><p>No hay registros con esa búsqueda o filtro.</p>':'<h2>Todavía no hay ninguno</h2><p>Toca «Registrar uno nuevo» cuando llegue el primero. Le tocará el número 1.</p>';
+}
+
+/* formulario */
+const precioDe=t=>{const d=[...rows].sort((a,b)=>num(b.numero)-num(a.numero)).find(x=>x.tipo===t);return d?String(d.precio):''};
+let precioAuto='';
+const calcula=()=>{const k=leer($('kg').value),p=leer($('precio').value);$('total').textContent=soles(k*p||0);$('parte').hidden=radio('pago')!=='parte';$('otroBox').hidden=radio('tipo')!=='Otros';$('devL').hidden=!$('lata').checked||!ed?.d};
+const verFoto=u=>{$('prev').hidden=$('sinFoto').hidden=!u;if(u)$('prev').src=u;$('phT').textContent=u?'Cambiar foto':'Tomar o elegir foto'};
+const verHora=t=>{$('hora').hidden=!t;$('ahora').hidden=!!t;$('hora').value=t||''};
+function abre(d,nombre=''){
+ $('f').reset();blob=null;quitar=false;$('fe').hidden=true;
+ ed={id:d?.id||db.collection('pedidos').doc().id,numero:d?.numero||null,d:d||null};
+ $('ft').textContent=d?'Editar N.° '+d.numero:'Registrar';$('save').textContent=d?'Guardar cambios':'Guardar y dar número';
+ $('del').hidden=!d;$('del').textContent='Eliminar registro';delete $('del').dataset.s;$('phBox').hidden=!assets;
+ $('nombre').value=d?.nombre||nombre;
+ if(d){pon('tipo',d.tipo);pon('en',d.en);$('kg').value=num(d.kg);$('precio').value=num(d.precio);$('lata').checked=!!d.lata;$('devuelta').checked=!!d.devuelta;$('nota').value=d.nota||'';$('otro').value=d.otro||'';
+  pon('pago',saldo(d)===0?'todo':num(d.pagado)>0?'parte':'nada');if(saldo(d)>0&&num(d.pagado))$('monto').value=num(d.pagado);precioAuto=''}
+ else $('precio').value=precioAuto=precioDe('Pavo');
+ verFoto(d?.foto?Local.foto(d.foto):'');verHora(d?aLocal(num(d.llego)):'');calcula();$('form').showModal();$('form').scrollTop=0;
+}
+$('f').addEventListener('input',e=>{if(e.target.name==='tipo'&&($('precio').value===precioAuto))$('precio').value=precioAuto=precioDe(e.target.value);calcula();if(e.target.id==='p-parte')$('monto').focus();if(e.target.id==='t-Otros')$('otro').focus()});
+$('otraHora').onclick=()=>{verHora(aLocal(Date.now()));$('hora').focus()};
+$('sinFoto').onclick=()=>{blob=null;quitar=true;$('archivo').value='';verFoto('')};
+$('archivo').onchange=async e=>{const a=e.target.files[0];if(!a)return;const de=ed,u=URL.createObjectURL(a);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!b)throw 0;if(ed!==de)return;blob=b;quitar=false;verFoto(URL.createObjectURL(b))}catch{toast('No se pudo leer esa foto. Prueba con otra.')}finally{URL.revokeObjectURL(u)}};
+
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+async function tomaNumero(){ // turno corto para que dos celulares no saquen el mismo número
+ const c=db.doc('contador/numero');
+ for(let i=0;i<12;i++){const a=await espera(c.acquire({holder:yo,ttlMs:4000}));
+  if(a.acquired){const s=await espera(c.get()),n=Math.max(num(s.data()?.n),0,...rows.map(d=>num(d.numero)))+1;await espera(c.set({n}));return n}
+  await pausa(500+Math.random()*400)}
+ throw{code:'busy'}}
+$('f').onsubmit=async e=>{e.preventDefault();if(ocupado)return;
+ const mal=(id,m)=>{$('fe').textContent=m;$('fe').hidden=false;$(id).focus()},nombre=$('nombre').value.trim(),kg=leer($('kg').value),precio=leer($('precio').value),pago=radio('pago');
+ $('fe').hidden=true;
+ if(!nombre)return mal('nombre','Falta el nombre del dueño.');
+ if(!(kg>0))return mal('kg','Escribe el peso en kg, por ejemplo 7.5.');
+ if(!(precio>0))return mal('precio','Escribe el precio por kg.');
+ const tot=r2(kg*precio);let pagado=pago==='todo'?tot:0;
+ if(pago==='parte'){pagado=r2(leer($('monto').value));if(!(pagado>0))return mal('monto','Escribe cuánto dinero dejó.');if(pagado>tot)return mal('monto','Dejó más que el total ('+soles(tot)+'). Revisa el monto.')}
+ let llego=Date.now();if(!$('hora').hidden){llego=new Date($('hora').value).getTime();if(!llego)return mal('hora','Revisa la hora en que lo trajo.');if(ed.d&&$('hora').value===aLocal(num(ed.d.llego)))llego=num(ed.d.llego)}
+ const este=ed,nuevo=!este.d,b=blob,fotoVieja=este.d?.foto,sacar=quitar;
+ const d={nombre,tipo:radio('tipo'),kg,precio,pagado,en:radio('en')||este.d?.en||'Olla',otro:radio('tipo')==='Otros'?$('otro').value.trim():'',lata:$('lata').checked,devuelta:$('lata').checked&&$('devuelta').checked,nota:$('nota').value.trim(),llego};
+ ocupado=true;$('save').disabled=true;$('save').textContent='Guardando…';
+ try{const ref=db.doc('pedidos/'+este.id);
+  if(nuevo){este.numero??=await tomaNumero();await espera(ref.set({...d,numero:este.numero,entregado:false,entregadoA:null,foto:null}))}
+  else await espera(ref.update(sacar?{...d,foto:null}:d));
+  $('form').close();ultimo=nombre;
+  if(nuevo){$('okn').textContent=este.numero;$('okd').textContent=`${que(d)} de ${nombre}, ${kg} kg. ${pagado>=tot?'Pagó todo.':'Debe '+soles(tot-pagado)+'.'}`;$('ok').showModal()}else toast('Cambios guardados');
+  if(b)try{const a=await espera(assets.upload(b,{type:'image/jpeg'}),6e4);await espera(ref.update({foto:a.id}));if(fotoVieja)assets.delete(fotoVieja).catch(()=>{})}catch{toast(`El N.° ${este.numero} se guardó, pero su foto no. Agrégala desde Editar.`)}
+  else if(sacar&&fotoVieja)assets?.delete(fotoVieja).catch(()=>{});
+ }catch(x){$('fe').textContent=fallo(x);$('fe').hidden=false}
+ finally{ocupado=false;$('save').disabled=false;$('save').textContent=ed?.d?'Guardar cambios':'Guardar y dar número'}};
+$('del').onclick=async()=>{const b=$('del'),d=ed.d;if(!b.dataset.s){b.dataset.s=1;b.textContent=`Toca otra vez para eliminar el N.° ${d.numero}`;return}
+ if(ocupado)return;ocupado=true;try{await espera(db.doc('pedidos/'+d.id).delete());$('form').close();toast(`N.° ${d.numero} eliminado`);if(d.foto)assets?.delete(d.foto).catch(()=>{})}catch(x){$('fe').textContent=fallo(x);$('fe').hidden=false}finally{ocupado=false}};
+
+/* cobrar y entregar */
+const queda=()=>{const r=$('recibo').value.trim()?leer($('recibo').value):0,s=saldo(caja.d);$('queda').textContent=isNaN(r)?'':r>=s?'Queda pagado todo.':'Quedará debiendo '+soles(s-r)+'.'};
+function abreCaja(d,entrega){caja={d,entrega};const s=saldo(d);$('cf').reset();$('ce').hidden=true;$('ct').textContent=(entrega?'Entregar':s>0?'Cobrar':'Recibir lata del')+' N.° '+d.numero;
+ $('cd').textContent=`${que(d)} de ${d.nombre}. ${s>0?'Falta cobrar '+soles(s)+'.':'Ya pagó todo.'}`;
+ $('cobro').hidden=!s;$('recibo').value=s||'';$('clata').hidden=!conLata(d);$('cdev').checked=!entrega&&!s;$('cok').textContent=entrega?'Marcar como entregado':'Guardar';if(s)queda();$('caja').showModal()}
+$('recibo').oninput=queda;
+$('cf').onsubmit=async e=>{e.preventDefault();if(ocupado)return;const{d,entrega}=caja,s=saldo(d),r=s&&$('recibo').value.trim()?leer($('recibo').value):0,mal=m=>{$('ce').textContent=m;$('ce').hidden=false};
+ if(isNaN(r))return mal('Revisa el monto.');if(r>s)return mal('Solo falta cobrar '+soles(s)+'.');
+ const u={pagado:r2(num(d.pagado)+r)};if(entrega)Object.assign(u,{entregado:true,entregadoA:Date.now()});if(conLata(d)&&$('cdev').checked)u.devuelta=true;
+ ocupado=true;$('cok').disabled=true;try{await espera(db.doc('pedidos/'+d.id).update(u));$('caja').close();toast(entrega?`N.° ${d.numero} entregado`:'Guardado')}catch(x){mal(fallo(x))}finally{ocupado=false;$('cok').disabled=false}};
+
+$('list').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=rows.find(x=>x.id===b.dataset.id);if(!d)return;
+ ({foto(){const i=document.querySelector('#foto img');i.src=Local.foto(d.foto);$('foto').showModal()},editar(){abre(d)},entregar(){abreCaja(d,true)},cobrar(){abreCaja(d,false)},
+ async volver(){b.disabled=true;try{await espera(db.doc('pedidos/'+d.id).update({entregado:false,entregadoA:null}));toast(`N.° ${d.numero} vuelve a «No entregados»`)}catch(x){b.disabled=false;toast(fallo(x))}}})[b.dataset.a]()};
+$('list').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+$('tabs').onclick=$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;$('q').value='';pinta()}};
+$('q').oninput=pinta;$('new').onclick=()=>abre();
+$('mismo').onclick=()=>{$('ok').close();abre(null,ultimo)};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+const campos=['nombre','otro','kg','precio','monto','nota','hora'];
+const aviso=(t,p)=>{$('msg').hidden=false;$('msg').innerHTML=`<h2>${t}</h2><p>${p}</p>`};
+async function start(h){
+ h=h||{};if(F[h.filtro])filtro=h.filtro;
+ const reloj=setTimeout(()=>{if(listo)$('stale').hidden=false;else aviso('Cargando la lista','Está tardando un poco. Si no aparece, cierra la app y ábrela otra vez.')},10e3);
+ try{db=await Local.abre();assets=Local.assets}catch(e){clearTimeout(reloj);console.error(e);return aviso('No se puede guardar aquí','Abre el link en Chrome, sin modo incógnito.')}
+ let resto=h.form;
+ db.collection('pedidos').onSnapshot(s=>{rows=s.docs.map(x=>({...x.data(),id:x.id})).filter(d=>d.numero);
+  if(!s.metadata.fromCache){clearTimeout(reloj);$('stale').hidden=true;$('new').disabled=false}
+  if(s.metadata.fromCache&&!rows.length&&!listo)return;
+  listo=true;pinta();
+  if(resto&&!s.metadata.fromCache){const r=resto;resto=null;const d=r.edita?rows.find(x=>x.id===r.id):null;if(!r.edita||d){abre(d);if(!d){ed.id=r.id;ed.numero=r.numero}campos.forEach(c=>$(c).value=r.v[c]??'');['tipo','pago','en'].forEach(n=>pon(n,r.v[n]));$('lata').checked=r.v.lata;$('devuelta').checked=r.v.devuelta;verHora(r.v.hora);calcula()}}
+ },e=>{clearTimeout(reloj);$('new').disabled=true;aviso('Se perdió la conexión con el registro','Cierra y vuelve a abrir esta página.');console.error(e)});
+}
+// Si Android cierra la app al abrir la cámara, al volver se recupera lo que se estaba escribiendo
+const BK='pavos-borrador',borrador=()=>{try{$('form').open?localStorage.setItem(BK,JSON.stringify({t:Date.now(),form:{id:ed.id,numero:ed.numero,edita:!!ed.d,v:{...Object.fromEntries(campos.map(c=>[c,$(c).value])),tipo:radio('tipo'),pago:radio('pago'),en:radio('en'),lata:$('lata').checked,devuelta:$('devuelta').checked}}})):localStorage.removeItem(BK)}catch{}};
+$('f').addEventListener('input',borrador);$('form').addEventListener('close',borrador);
+let previo={};try{const x=JSON.parse(localStorage.getItem(BK));if(x&&Date.now()-x.t<18e5)previo={form:x.form}}catch{}
+start(previo);
+
+/* copia, resumen e instalación */
+$('mas').onclick=()=>$('menu').showModal();
+$('copia').onclick=async()=>{const b=$('copia');b.disabled=true;try{const t=await Local.saca(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='copia-pavos-'+aLocal(Date.now()).replace(/[T:]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast('Copia guardada en Descargas')}catch(e){console.error(e);toast('No se pudo sacar la copia')}finally{b.disabled=false}};
+$('resumen').onclick=async()=>{const l=[...rows].sort((a,b)=>num(a.numero)-num(b.numero));if(!l.length)return toast('Todavía no hay registros');
+ const t='Registro de pavos, '+fecha(Date.now())+'\n\n'+l.map(d=>`N.° ${d.numero} ${d.nombre}: ${que(d)}, ${num(d.kg)} kg, ${soles(total(d))}. ${saldo(d)?'Debe '+soles(saldo(d)):'Pagado'}. ${d.entregado?'Entregado':'No entregado'}${conLata(d)?'. Tiene lata':''}`).join('\n')+`\n\nPor cobrar: ${$('s2').textContent}`;
+ try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Lista copiada. Pégala en WhatsApp.')}}catch(e){if(e.name!=='AbortError')toast('No se pudo enviar')}};
+$('traer').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=await Local.mete(await f.text());$('menu').close();toast(r.n?`Se recuperaron ${r.n} registros${r.choque?`. Ojo: ${r.choque} tienen un número repetido`:''}`:'No había registros nuevos en esa copia')}catch(x){console.error(x);toast('Ese archivo no es una copia de esta app')}};
+let inst;const ya=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('comoInst').hidden=ya||!/iPhone|iPad/.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('inst').hidden=false});addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('inst').onclick=async()=>{inst?.prompt();await inst?.userChoice;$('inst').hidden=true};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(console.error);
+}
+</script>
+</body></html>
