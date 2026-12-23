@@ -77,7 +77,7 @@ fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:600;padding:0;margin
 .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg label:has(:focus-visible){outline:3px solid #2f7de1;outline-offset:2px}
-.seg svg{width:38px}.seg.dos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#otroBox{margin-top:10px}
+.seg svg{width:38px}.seg.dos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ancho{grid-column:1/-1}#otroBox,#enBox{margin-top:10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tot{display:flex;justify-content:space-between;align-items:center;background:var(--tag);color:#2a1410;border-radius:8px;padding:10px 14px;font-weight:600}
 .tot b{font:400 28px/1.1 Anton,Impact,sans-serif}
@@ -103,7 +103,7 @@ fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:600;padding:0;margin
 <label><input type="radio" name="pago" value="nada" id="p-nada" checked>No dejó nada</label><label><input type="radio" name="pago" value="parte" id="p-parte">Dejó una parte</label><label><input type="radio" name="pago" value="todo" id="p-todo">Pagó todo</label></div></fieldset>
 <div id="parte" hidden><label class="lb" for="monto">Dinero que dejó (S/)</label><input type="text" id="monto" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
 <fieldset><legend>¿En qué lo trajo?</legend><div class="seg dos">
-<label><input type="radio" name="en" value="Olla" id="e-olla" checked>Olla</label><label><input type="radio" name="en" value="Bandeja redonda" id="e-redonda">Bandeja redonda</label><label><input type="radio" name="en" value="Bandeja cuadrada" id="e-cuadrada">Bandeja cuadrada</label><label><input type="radio" name="en" value="Tina" id="e-tina">Tina</label></div></fieldset>
+<label><input type="radio" name="en" value="Olla" id="e-olla" checked>Olla</label><label><input type="radio" name="en" value="Bandeja redonda" id="e-redonda">Bandeja redonda</label><label><input type="radio" name="en" value="Bandeja cuadrada" id="e-cuadrada">Bandeja cuadrada</label><label><input type="radio" name="en" value="Tina" id="e-tina">Tina</label><label class="ancho"><input type="radio" name="en" value="Otros" id="e-otros">Otros</label></div><div id="enBox" hidden><label class="lb" for="enOtro">¿En qué?</label><input type="text" id="enOtro" maxlength="40" autocomplete="off" placeholder="Caja, bolsa, balde"></div></fieldset>
 <fieldset><legend>Aparte, ¿se le prestó una lata?</legend><div class="seg"><label><input type="radio" name="lata" value="no" id="nolata" checked>No</label><label><input type="radio" name="lata" value="si" id="lata">Sí, se le prestó</label></div><label class="ck" id="devL" hidden><input type="checkbox" id="devuelta">Ya devolvió la lata</label></fieldset>
 <div id="phBox"><span class="lb">Foto</span><div class="ph"><img id="prev" alt="Foto elegida" hidden><span class="file"><span id="phT">Tomar o elegir foto</span><input type="file" id="archivo" accept="image/*" aria-label="Tomar o elegir foto"></span><button type="button" id="sinFoto" hidden>Quitar</button></div></div>
 <div><label class="lb" for="hora">Hora en que lo trajo</label><p class="mut" id="ahora">Se pone sola al guardar. <button type="button" id="otraHora">Poner otra hora</button></p><input type="datetime-local" id="hora" hidden></div>
@@ -187,7 +187,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.hidePopover?.();t.showPopov
 const espera=(p,ms=15e3)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n({code:'timeout'}),ms))]);
 const fallo=e=>e?.name==='QuotaExceededError'?'El celular no tiene espacio. Borra algo y vuelve a tocar.':'No se pudo guardar. Toca de nuevo.';
 
-const tarjeta=d=>{const s=saldo(d),n=esc(d.numero);return `<article class="card ${d.entregado?'done':''}"><div class="top"><div class="tag ${n.length>3?'big':''}">${n}</div><div><div class="name">${esc(d.nombre)}</div><span class="est">${d.entregado?'Entregado':'No entregado'}</span><div>${esc(que(d))}, ${num(d.kg)} kg × ${soles(d.precio)}</div><div class="mut">Llegó ${fecha(d.llego)}</div><div class="mut">${d.en==='Otro'?'Otro recipiente':'En '+esc(d.en).toLowerCase()}${d.lata?(d.devuelta?', lata devuelta':', <b>lata prestada</b>'):''}</div>${d.nota?`<div class="mut">${esc(d.nota)}</div>`:''}</div>${d.foto?`<button class="pic" data-a="foto" data-id="${esc(d.id)}" aria-label="Ver foto"><img loading="lazy" alt="" src="${esc(Local.foto(d.foto))}"></button>`:`<div class="pic">${ICO[d.tipo]||''}</div>`}</div>
+const tarjeta=d=>{const s=saldo(d),n=esc(d.numero);return `<article class="card ${d.entregado?'done':''}"><div class="top"><div class="tag ${n.length>3?'big':''}">${n}</div><div><div class="name">${esc(d.nombre)}</div><span class="est">${d.entregado?'Entregado':'No entregado'}</span><div>${esc(que(d))}, ${num(d.kg)} kg × ${soles(d.precio)}</div><div class="mut">Llegó ${fecha(d.llego)}</div><div class="mut">${/^Otros?$/.test(d.en)&&!d.enOtro?'En otro recipiente':'En '+esc((d.enOtro||d.en||'').toLowerCase())}${d.lata?(d.devuelta?', lata devuelta':', <b>lata prestada</b>'):''}</div>${d.nota?`<div class="mut">${esc(d.nota)}</div>`:''}</div>${d.foto?`<button class="pic" data-a="foto" data-id="${esc(d.id)}" aria-label="Ver foto"><img loading="lazy" alt="" src="${esc(Local.foto(d.foto))}"></button>`:`<div class="pic">${ICO[d.tipo]||''}</div>`}</div>
 <div class="pay"><span>Total ${soles(total(d))}</span>${s>0?`<b class="debt">${num(d.pagado)>0?'Dejó '+soles(d.pagado)+', debe ':'No dejó nada, debe '}${soles(s)}</b>`:'<b>Pagó todo</b>'}</div>
 ${d.entregado?`<div class="mut">Entregado ${fecha(d.entregadoA)}</div>`:''}
 <div class="acts">${d.entregado?`<button data-a="volver" data-id="${esc(d.id)}">Deshacer entrega</button>`:`<button class="main" data-a="entregar" data-id="${esc(d.id)}">Entregar</button>`}${s>0||(d.entregado&&conLata(d))?`<button data-a="cobrar" data-id="${esc(d.id)}">${s>0?'Cobrar':'Recibir lata'}</button>`:''}<button data-a="editar" data-id="${esc(d.id)}">Editar</button></div></article>`};
@@ -208,7 +208,7 @@ function pinta(){
 /* formulario */
 const precioDe=t=>{const d=[...rows].sort((a,b)=>num(b.numero)-num(a.numero)).find(x=>x.tipo===t);return d?String(d.precio):''};
 let precioAuto='';
-const calcula=()=>{const k=leer($('kg').value),p=leer($('precio').value);$('total').textContent=soles(k*p||0);$('parte').hidden=radio('pago')!=='parte';$('otroBox').hidden=radio('tipo')!=='Otros';$('devL').hidden=!$('lata').checked||!ed?.d};
+const calcula=()=>{const k=leer($('kg').value),p=leer($('precio').value);$('total').textContent=soles(k*p||0);$('parte').hidden=radio('pago')!=='parte';$('enBox').hidden=radio('en')!=='Otros';$('otroBox').hidden=radio('tipo')!=='Otros';$('devL').hidden=!$('lata').checked||!ed?.d};
 const verFoto=u=>{$('prev').hidden=$('sinFoto').hidden=!u;if(u)$('prev').src=u;$('phT').textContent=u?'Cambiar foto':'Tomar o elegir foto'};
 const verHora=t=>{$('hora').hidden=!t;$('ahora').hidden=!!t;$('hora').value=t||''};
 function abre(d,nombre=''){
@@ -217,12 +217,12 @@ function abre(d,nombre=''){
  $('ft').textContent=d?'Editar N.° '+d.numero:'Registrar';$('save').textContent=d?'Guardar cambios':'Guardar y dar número';
  $('del').hidden=!d;$('del').textContent='Eliminar registro';delete $('del').dataset.s;$('phBox').hidden=!assets;
  $('nombre').value=d?.nombre||nombre;
- if(d){pon('tipo',d.tipo);pon('en',d.en);$('kg').value=num(d.kg);$('precio').value=num(d.precio);$('lata').checked=!!d.lata;$('devuelta').checked=!!d.devuelta;$('nota').value=d.nota||'';$('otro').value=d.otro||'';
+ if(d){pon('tipo',d.tipo);pon('en',d.en);$('kg').value=num(d.kg);$('precio').value=num(d.precio);$('lata').checked=!!d.lata;$('devuelta').checked=!!d.devuelta;$('nota').value=d.nota||'';$('otro').value=d.otro||'';$('enOtro').value=d.enOtro||'';
   pon('pago',saldo(d)===0?'todo':num(d.pagado)>0?'parte':'nada');if(saldo(d)>0&&num(d.pagado))$('monto').value=num(d.pagado);precioAuto=''}
  else $('precio').value=precioAuto=precioDe('Pavo');
  verFoto(d?.foto?Local.foto(d.foto):'');verHora(d?aLocal(num(d.llego)):'');calcula();$('form').showModal();$('form').scrollTop=0;
 }
-$('f').addEventListener('input',e=>{if(e.target.name==='tipo'&&($('precio').value===precioAuto))$('precio').value=precioAuto=precioDe(e.target.value);calcula();if(e.target.id==='p-parte')$('monto').focus();if(e.target.id==='t-Otros')$('otro').focus()});
+$('f').addEventListener('input',e=>{if(e.target.name==='tipo'&&($('precio').value===precioAuto))$('precio').value=precioAuto=precioDe(e.target.value);calcula();if(e.target.id==='p-parte')$('monto').focus();if(e.target.id==='e-otros')$('enOtro').focus();if(e.target.id==='t-Otros')$('otro').focus()});
 $('otraHora').onclick=()=>{verHora(aLocal(Date.now()));$('hora').focus()};
 $('sinFoto').onclick=()=>{blob=null;quitar=true;$('archivo').value='';verFoto('')};
 $('archivo').onchange=async e=>{const a=e.target.files[0];if(!a)return;const de=ed,u=URL.createObjectURL(a);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!b)throw 0;if(ed!==de)return;blob=b;quitar=false;verFoto(URL.createObjectURL(b))}catch{toast('No se pudo leer esa foto. Prueba con otra.')}finally{URL.revokeObjectURL(u)}};
@@ -244,7 +244,7 @@ $('f').onsubmit=async e=>{e.preventDefault();if(ocupado)return;
  if(pago==='parte'){pagado=r2(leer($('monto').value));if(!(pagado>0))return mal('monto','Escribe cuánto dinero dejó.');if(pagado>tot)return mal('monto','Dejó más que el total ('+soles(tot)+'). Revisa el monto.')}
  let llego=Date.now();if(!$('hora').hidden){llego=new Date($('hora').value).getTime();if(!llego)return mal('hora','Revisa la hora en que lo trajo.');if(ed.d&&$('hora').value===aLocal(num(ed.d.llego)))llego=num(ed.d.llego)}
  const este=ed,nuevo=!este.d,b=blob,fotoVieja=este.d?.foto,sacar=quitar;
- const d={nombre,tipo:radio('tipo'),kg,precio,pagado,en:radio('en')||este.d?.en||'Olla',otro:radio('tipo')==='Otros'?$('otro').value.trim():'',lata:$('lata').checked,devuelta:$('lata').checked&&$('devuelta').checked,nota:$('nota').value.trim(),llego};
+ const d={nombre,tipo:radio('tipo'),kg,precio,pagado,en:radio('en')||este.d?.en||'Olla',enOtro:radio('en')==='Otros'?$('enOtro').value.trim():'',otro:radio('tipo')==='Otros'?$('otro').value.trim():'',lata:$('lata').checked,devuelta:$('lata').checked&&$('devuelta').checked,nota:$('nota').value.trim(),llego};
  ocupado=true;$('save').disabled=true;$('save').textContent='Guardando…';
  try{const ref=db.doc('pedidos/'+este.id);
   if(nuevo){este.numero??=await tomaNumero();await espera(ref.set({...d,numero:este.numero,entregado:false,entregadoA:null,foto:null}))}
@@ -278,7 +278,7 @@ $('q').oninput=pinta;$('new').onclick=()=>abre();
 $('mismo').onclick=()=>{$('ok').close();abre(null,ultimo)};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
-const campos=['nombre','otro','kg','precio','monto','nota','hora'];
+const campos=['nombre','otro','enOtro','kg','precio','monto','nota','hora'];
 const aviso=(t,p)=>{$('msg').hidden=false;$('msg').innerHTML=`<h2>${t}</h2><p>${p}</p>`};
 async function start(h){
  h=h||{};if(F[h.filtro])filtro=h.filtro;
@@ -308,7 +308,11 @@ $('traer').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 let inst;const ya=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('comoInst').hidden=ya||!/iPhone|iPad/.test(navigator.userAgent);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('inst').hidden=false});addEventListener('appinstalled',()=>$('inst').hidden=true);
 $('inst').onclick=async()=>{inst?.prompt();await inst?.userChoice;$('inst').hidden=true};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(console.error);
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker,habia=!!sw.controller;let nueva=false;
+ // al llegar una versión nueva se recarga sola, pero nunca mientras hay una ventana abierta
+ const recarga=()=>{if(nueva&&!ocupado&&!document.querySelector('dialog[open]'))location.reload()};
+ sw.addEventListener('controllerchange',()=>{nueva=habia;recarga()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){recarga();sw.getRegistration().then(r=>r?.update()).catch(()=>{})}});
+ sw.register('sw.js',{updateViaCache:'none'}).catch(console.error)}
 }
 </script>
 </body></html>
