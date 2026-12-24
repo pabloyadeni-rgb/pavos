@@ -49,7 +49,7 @@ input[type=text],input[type=search],input[type=datetime-local],textarea{width:10
 .name{font-weight:700;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
 .mut{color:var(--mut);font-size:15px;overflow-wrap:anywhere}
 .pic{width:76px;height:76px;border-radius:8px;border:0;padding:0;background:var(--soft);overflow:hidden;display:grid;place-items:center;color:var(--mut)}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:52px}
+.pic{position:relative}.pic b{position:absolute;right:4px;bottom:4px;background:#2a1410;color:#fff;border-radius:6px;padding:1px 6px;font-size:13px}.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:52px}
 .pay{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:8px 12px}
 .pay b.debt{color:var(--debt)}
 .acts{display:flex;gap:8px;margin-top:auto}.acts button{flex:1;padding-inline:8px}
@@ -82,14 +82,14 @@ fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:600;padding:0;margin
 .tot{display:flex;justify-content:space-between;align-items:center;background:var(--tag);color:#2a1410;border-radius:8px;padding:10px 14px;font-weight:600}
 .tot b{font:400 28px/1.1 Anton,Impact,sans-serif}
 .ck{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600;cursor:pointer}.ck input{width:26px;height:26px;flex:none;accent-color:#a81f17}
-.ph{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ph img{width:88px;height:88px;object-fit:cover;border-radius:8px}
+#fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}#fotos:empty{display:none}#fotos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px 8px 0 0}#fotos button{width:100%;border-radius:0 0 8px 8px;padding:4px;font-size:15px}.two .file{text-align:center;padding-inline:6px}
 .file{position:relative;display:inline-grid;place-items:center;min-height:48px;padding:8px 16px;border:1.5px dashed var(--mut);border-radius:8px;font-weight:600}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .file:has(:focus-visible){outline:3px solid #2f7de1}
 .err{color:var(--debt);font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1 1 140px}
 .in>.main{min-height:54px;font-size:18px}
 #ok .in{justify-items:center;text-align:center}#ok .tag{font-size:110px;padding:46px 34px 22px;--hole:var(--bg)}#ok .tag::before{width:20px;height:20px;margin-left:-10px;top:14px}#ok .row{width:100%}
-#foto{width:auto;max-width:96vw;background:#000}#foto img{display:block;max-width:100%;max-height:80dvh;margin:auto}#foto button{width:100%;border:0;color:#fff}
+#foto{width:min(900px,96vw);background:#000}#tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#tira img{flex:0 0 100%;width:100%;height:76dvh;object-fit:contain;scroll-snap-align:center}#cuantas{color:#fff;text-align:center;padding:8px}#foto button{width:100%;border:0;color:#fff}
 #toast{position:fixed;top:auto;border:0;left:16px;right:16px;bottom:96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600;z-index:5}
 </style>
 
@@ -105,7 +105,7 @@ fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:600;padding:0;margin
 <fieldset><legend>¿En qué lo trajo?</legend><div class="seg dos">
 <label><input type="radio" name="en" value="Olla" id="e-olla" checked>Olla</label><label><input type="radio" name="en" value="Bandeja redonda" id="e-redonda">Bandeja redonda</label><label><input type="radio" name="en" value="Bandeja cuadrada" id="e-cuadrada">Bandeja cuadrada</label><label><input type="radio" name="en" value="Tina" id="e-tina">Tina</label><label class="ancho"><input type="radio" name="en" value="Otros" id="e-otros">Otros</label></div><div id="enBox" hidden><label class="lb" for="enOtro">¿En qué?</label><input type="text" id="enOtro" maxlength="40" autocomplete="off" placeholder="Caja, bolsa, balde"></div></fieldset>
 <fieldset><legend>Aparte, ¿se le prestó una lata?</legend><div class="seg"><label><input type="radio" name="lata" value="no" id="nolata" checked>No</label><label><input type="radio" name="lata" value="si" id="lata">Sí, se le prestó</label></div><label class="ck" id="devL" hidden><input type="checkbox" id="devuelta">Ya devolvió la lata</label></fieldset>
-<div id="phBox"><span class="lb">Foto</span><div class="ph"><img id="prev" alt="Foto elegida" hidden><span class="file"><span id="phT">Tomar o elegir foto</span><input type="file" id="archivo" accept="image/*" aria-label="Tomar o elegir foto"></span><button type="button" id="sinFoto" hidden>Quitar</button></div></div>
+<div id="phBox"><span class="lb">Fotos</span><div id="fotos"></div><div class="two"><span class="file"><span>Tomar foto</span><input type="file" id="camara" accept="image/*" capture="environment" aria-label="Tomar foto con la cámara"></span><span class="file"><span>Elegir de galería</span><input type="file" id="archivo" accept="image/*" multiple aria-label="Elegir fotos de la galería"></span></div><p class="mut" id="phT">Puedes poner varias.</p></div>
 <div><label class="lb" for="hora">Hora en que lo trajo</label><p class="mut" id="ahora">Se pone sola al guardar. <button type="button" id="otraHora">Poner otra hora</button></p><input type="datetime-local" id="hora" hidden></div>
 <div><label class="lb" for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" autocomplete="off" placeholder="Celular, color de la olla, a qué hora lo recoge"></div>
 <p class="err" id="fe" role="alert" hidden></p>
@@ -121,9 +121,9 @@ fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:600;padding:0;margin
 <p class="err" id="ce" role="alert" hidden></p><button class="main" id="cok"></button></form></dialog>
 
 <dialog id="ok" aria-labelledby="okt"><div class="in"><h2 id="okt">Pega este número</h2><div class="tag" id="okn"></div><p id="okd"></p><div class="row"><button id="mismo">Otro del mismo dueño</button><button class="main" data-x>Listo</button></div></div></dialog>
-<dialog id="foto" aria-label="Foto"><img alt="Foto del pedido"><button data-x>Cerrar</button></dialog>
+<dialog id="foto" aria-label="Foto"><div id="tira" tabindex="0"></div><p id="cuantas"></p><button data-x>Cerrar</button></dialog>
 <dialog id="menu" aria-labelledby="mt"><div class="in"><div class="hd"><h2 id="mt">Más opciones</h2><button data-x>Cerrar</button></div>
-<p>La lista y las fotos se guardan solo en este celular. Saca una copia al terminar el día, por si se pierde o se borra.</p>
+<p>Los registros y las fotos se guardan solo en este celular. Saca una copia al terminar el día, por si se pierde o se borra.</p>
 <button id="copia" class="main">Guardar copia</button><button id="resumen">Enviar lista por WhatsApp</button>
 <span class="file"><span>Recuperar desde una copia</span><input type="file" id="traer" accept=".json,.txt,application/json,text/plain" aria-label="Recuperar desde una copia"></span>
 <p class="mut" id="comoInst">Para instalarla en iPhone: abre este link en Safari, toca Compartir y luego «Agregar a inicio».</p></div></dialog>
@@ -156,7 +156,7 @@ const Local=(()=>{
  // recuperar agrega lo que falta y no pisa lo que ya está en el celular
  const mete=async txt=>{const c=JSON.parse(txt);if(c.app!=='pavos'||typeof c.docs!=='object')throw 0;await lee();let n=0;const usados=new Set([...mem].filter(([k])=>k.startsWith('pedidos/')).map(([,v])=>v.numero));let choque=0;
   const nuevos=Object.entries(c.docs).filter(([k,v])=>/^pedidos\/[\w-]+$/.test(k)&&v&&Number(v.numero)>0&&!mem.has(k));
-  const fotos=[];for(const[,v]of nuevos){const u=v.foto&&c.fotos?.[v.foto];if(typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u)){const b=atob(u.split(',')[1]);fotos.push([v.foto,new Blob([Uint8Array.from(b,x=>x.charCodeAt(0))],{type:u.slice(5,u.indexOf(';'))})])}}
+  const fotos=[];for(const[,v]of nuevos)for(const f of new Set([v.foto,...(Array.isArray(v.fotos)?v.fotos:[])].filter(Boolean))){const u=c.fotos?.[f];if(typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u)){const b=atob(u.split(',')[1]);fotos.push([f,new Blob([Uint8Array.from(b,x=>x.charCodeAt(0))],{type:u.slice(5,u.indexOf(';'))})])}}
   const max=Math.max(0,Number(mem.get('contador/numero')?.n)||0,...nuevos.map(([,v])=>Number(v.numero)));
   await corre(['docs','fotos'],t=>{for(const[k,v]of nuevos){t.objectStore('docs').put(v,k);n++;if(usados.has(v.numero))choque++}t.objectStore('docs').put({n:max},'contador/numero');for(const[i,b]of fotos)t.objectStore('fotos').put(b,i)});
   await lee();avisa();return{n,choque}};
@@ -167,6 +167,7 @@ const r2=n=>Math.round((n+Number.EPSILON)*100)/100,num=v=>Number(v)||0;
 const soles=n=>'S/ '+num(n).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
 const leer=s=>{s=s.trim().replace(',','.');return /^\d*\.?\d+$|^\d+\.$/.test(s)?Number(s):NaN};
 const total=d=>r2(num(d.kg)*num(d.precio)),saldo=d=>Math.max(0,r2(total(d)-num(d.pagado)));
+const fotosDe=d=>Array.isArray(d?.fotos)?d.fotos:d?.foto?[d.foto]:[];
 const conLata=d=>!!d.lata&&!d.devuelta;
 const fecha=t=>{const d=new Date(num(t)),h=new Date(),y=new Date();y.setDate(y.getDate()-1);const dia=d.toDateString()===h.toDateString()?'hoy':d.toDateString()===y.toDateString()?'ayer':d.toLocaleDateString('es-PE',{day:'numeric',month:'short'});return dia+', '+d.toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'})};
 const aLocal=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
@@ -180,14 +181,14 @@ const que=d=>d.tipo==='Otros'?d.otro||'Otros':d.tipo;
 $('tipos').innerHTML=Object.keys(ICO).map((t,i)=>`<label><input type="radio" name="tipo" value="${t}" id="t-${t}" ${i?'':'checked'}>${ICO[t]}${t}</label>`).join('');
 const radio=n=>document.querySelector(`[name=${n}]:checked`)?.value,pon=(n,v)=>document.getElementsByName(n).forEach(x=>x.checked=x.value===v);
 
-let db,assets,rows=[],listo=false,filtro='todos',ed=null,caja=null,ultimo='',blob=null,quitar=false,ocupado=false,tt;
+let db,assets,rows=[],listo=false,filtro='todos',ed=null,caja=null,ultimo='',cargando=0,ocupado=false,tt;
 const yo='t'+Math.random().toString(36).slice(2);
 const F={todos:['Todos',()=>true],pend:['No entregados',d=>!d.entregado],ent:['Entregados',d=>d.entregado],deben:['Deben',d=>saldo(d)>0],lata:['Con lata',conLata]};
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidePopover?.();t.showPopover?.();clearTimeout(tt);tt=setTimeout(()=>t.hidePopover?.(),4500)};
 const espera=(p,ms=15e3)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n({code:'timeout'}),ms))]);
 const fallo=e=>e?.name==='QuotaExceededError'?'El celular no tiene espacio. Borra algo y vuelve a tocar.':'No se pudo guardar. Toca de nuevo.';
 
-const tarjeta=d=>{const s=saldo(d),n=esc(d.numero);return `<article class="card ${d.entregado?'done':''}"><div class="top"><div class="tag ${n.length>3?'big':''}">${n}</div><div><div class="name">${esc(d.nombre)}</div><span class="est">${d.entregado?'Entregado':'No entregado'}</span><div>${esc(que(d))}, ${num(d.kg)} kg × ${soles(d.precio)}</div><div class="mut">Llegó ${fecha(d.llego)}</div><div class="mut">${/^Otros?$/.test(d.en)&&!d.enOtro?'En otro recipiente':'En '+esc((d.enOtro||d.en||'').toLowerCase())}${d.lata?(d.devuelta?', lata devuelta':', <b>lata prestada</b>'):''}</div>${d.nota?`<div class="mut">${esc(d.nota)}</div>`:''}</div>${d.foto?`<button class="pic" data-a="foto" data-id="${esc(d.id)}" aria-label="Ver foto"><img loading="lazy" alt="" src="${esc(Local.foto(d.foto))}"></button>`:`<div class="pic">${ICO[d.tipo]||''}</div>`}</div>
+const tarjeta=d=>{const s=saldo(d),n=esc(d.numero);return `<article class="card ${d.entregado?'done':''}"><div class="top"><div class="tag ${n.length>3?'big':''}">${n}</div><div><div class="name">${esc(d.nombre)}</div><span class="est">${d.entregado?'Entregado':'No entregado'}</span><div>${esc(que(d))}, ${num(d.kg)} kg × ${soles(d.precio)}</div><div class="mut">Llegó ${fecha(d.llego)}</div><div class="mut">${/^Otros?$/.test(d.en)&&!d.enOtro?'En otro recipiente':'En '+esc((d.enOtro||d.en||'').toLowerCase())}${d.lata?(d.devuelta?', lata devuelta':', <b>lata prestada</b>'):''}</div>${d.nota?`<div class="mut">${esc(d.nota)}</div>`:''}</div>${fotosDe(d).length?`<button class="pic" data-a="foto" data-id="${esc(d.id)}" aria-label="Ver fotos"><img loading="lazy" alt="" src="${esc(Local.foto(fotosDe(d)[0]))}">${fotosDe(d).length>1?`<b>${fotosDe(d).length}</b>`:''}</button>`:`<div class="pic">${ICO[d.tipo]||''}</div>`}</div>
 <div class="pay"><span>Total ${soles(total(d))}</span>${s>0?`<b class="debt">${num(d.pagado)>0?'Dejó '+soles(d.pagado)+', debe ':'No dejó nada, debe '}${soles(s)}</b>`:'<b>Pagó todo</b>'}</div>
 ${d.entregado?`<div class="mut">Entregado ${fecha(d.entregadoA)}</div>`:''}
 <div class="acts">${d.entregado?`<button data-a="volver" data-id="${esc(d.id)}">Deshacer entrega</button>`:`<button class="main" data-a="entregar" data-id="${esc(d.id)}">Entregar</button>`}${s>0||(d.entregado&&conLata(d))?`<button data-a="cobrar" data-id="${esc(d.id)}">${s>0?'Cobrar':'Recibir lata'}</button>`:''}<button data-a="editar" data-id="${esc(d.id)}">Editar</button></div></article>`};
@@ -209,23 +210,29 @@ function pinta(){
 const precioDe=t=>{const d=[...rows].sort((a,b)=>num(b.numero)-num(a.numero)).find(x=>x.tipo===t);return d?String(d.precio):''};
 let precioAuto='';
 const calcula=()=>{const k=leer($('kg').value),p=leer($('precio').value);$('total').textContent=soles(k*p||0);$('parte').hidden=radio('pago')!=='parte';$('enBox').hidden=radio('en')!=='Otros';$('otroBox').hidden=radio('tipo')!=='Otros';$('devL').hidden=!$('lata').checked||!ed?.d};
-const verFoto=u=>{$('prev').hidden=$('sinFoto').hidden=!u;if(u)$('prev').src=u;$('phT').textContent=u?'Cambiar foto':'Tomar o elegir foto'};
+const verFotos=()=>{$('fotos').innerHTML=ed.fotos.map((f,i)=>`<div><img alt="Foto ${i+1}" src="${esc(Local.foto(f))}"><button type="button" data-q="${esc(f)}">Quitar</button></div>`).join('')};
+const cargaTxt=()=>{$('phT').textContent=cargando?'Guardando foto…':'Puedes poner varias.';$('save').disabled=!!cargando||ocupado};
 const verHora=t=>{$('hora').hidden=!t;$('ahora').hidden=!!t;$('hora').value=t||''};
 function abre(d,nombre=''){
- $('f').reset();blob=null;quitar=false;$('fe').hidden=true;
- ed={id:d?.id||db.collection('pedidos').doc().id,numero:d?.numero||null,d:d||null};
+ $('f').reset();$('fe').hidden=true;
+ ed={id:d?.id||db.collection('pedidos').doc().id,numero:d?.numero||null,d:d||null,fotos:[...fotosDe(d)],nuevas:[]};
  $('ft').textContent=d?'Editar N.° '+d.numero:'Registrar';$('save').textContent=d?'Guardar cambios':'Guardar y dar número';
  $('del').hidden=!d;$('del').textContent='Eliminar registro';delete $('del').dataset.s;$('phBox').hidden=!assets;
  $('nombre').value=d?.nombre||nombre;
  if(d){pon('tipo',d.tipo);pon('en',d.en);$('kg').value=num(d.kg);$('precio').value=num(d.precio);$('lata').checked=!!d.lata;$('devuelta').checked=!!d.devuelta;$('nota').value=d.nota||'';$('otro').value=d.otro||'';$('enOtro').value=d.enOtro||'';
   pon('pago',saldo(d)===0?'todo':num(d.pagado)>0?'parte':'nada');if(saldo(d)>0&&num(d.pagado))$('monto').value=num(d.pagado);precioAuto=''}
  else $('precio').value=precioAuto=precioDe('Pavo');
- verFoto(d?.foto?Local.foto(d.foto):'');verHora(d?aLocal(num(d.llego)):'');calcula();$('form').showModal();$('form').scrollTop=0;
+ verFotos();cargaTxt();verHora(d?aLocal(num(d.llego)):'');calcula();$('form').showModal();$('form').scrollTop=0;
 }
 $('f').addEventListener('input',e=>{if(e.target.name==='tipo'&&($('precio').value===precioAuto))$('precio').value=precioAuto=precioDe(e.target.value);calcula();if(e.target.id==='p-parte')$('monto').focus();if(e.target.id==='e-otros')$('enOtro').focus();if(e.target.id==='t-Otros')$('otro').focus()});
 $('otraHora').onclick=()=>{verHora(aLocal(Date.now()));$('hora').focus()};
-$('sinFoto').onclick=()=>{blob=null;quitar=true;$('archivo').value='';verFoto('')};
-$('archivo').onchange=async e=>{const a=e.target.files[0];if(!a)return;const de=ed,u=URL.createObjectURL(a);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!b)throw 0;if(ed!==de)return;blob=b;quitar=false;verFoto(URL.createObjectURL(b))}catch{toast('No se pudo leer esa foto. Prueba con otra.')}finally{URL.revokeObjectURL(u)}};
+// Cada foto se guarda en el celular apenas se toma, así no se pierde aunque Android cierre la app
+const borraFotos=l=>l.forEach(f=>assets.delete(f).catch(()=>{}));
+$('fotos').onclick=e=>{const q=e.target.dataset.q;if(!q)return;ed.fotos=ed.fotos.filter(f=>f!==q);verFotos();borrador()};
+async function achica(a){const u=URL.createObjectURL(a);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}}
+$('camara').onchange=$('archivo').onchange=async e=>{const l=[...e.target.files],de=ed;e.target.value='';let mal=0,lleno=false;cargando++;cargaTxt();
+ try{for(const a of l){if(!$('form').open||ed!==de)break;try{const f=(await assets.upload(await achica(a))).id;if(ed!==de||!$('form').open){borraFotos([f]);break}ed.fotos.push(f);ed.nuevas.push(f);verFotos();borrador()}catch(x){mal++;lleno=x?.name==='QuotaExceededError'}}}finally{cargando--;cargaTxt()}
+ if(mal)toast(lleno?'El celular no tiene espacio para más fotos.':mal===1?'No se pudo leer una foto. Prueba con otra.':`No se pudieron leer ${mal} fotos.`)};
 
 const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 async function tomaNumero(){ // turno corto para que dos celulares no saquen el mismo número
@@ -234,7 +241,7 @@ async function tomaNumero(){ // turno corto para que dos celulares no saquen el 
   if(a.acquired){const s=await espera(c.get()),n=Math.max(num(s.data()?.n),0,...rows.map(d=>num(d.numero)))+1;await espera(c.set({n}));return n}
   await pausa(500+Math.random()*400)}
  throw{code:'busy'}}
-$('f').onsubmit=async e=>{e.preventDefault();if(ocupado)return;
+$('f').onsubmit=async e=>{e.preventDefault();if(ocupado||cargando)return;
  const mal=(id,m)=>{$('fe').textContent=m;$('fe').hidden=false;$(id).focus()},nombre=$('nombre').value.trim(),kg=leer($('kg').value),precio=leer($('precio').value),pago=radio('pago');
  $('fe').hidden=true;
  if(!nombre)return mal('nombre','Falta el nombre del dueño.');
@@ -243,20 +250,20 @@ $('f').onsubmit=async e=>{e.preventDefault();if(ocupado)return;
  const tot=r2(kg*precio);let pagado=pago==='todo'?tot:0;
  if(pago==='parte'){pagado=r2(leer($('monto').value));if(!(pagado>0))return mal('monto','Escribe cuánto dinero dejó.');if(pagado>tot)return mal('monto','Dejó más que el total ('+soles(tot)+'). Revisa el monto.')}
  let llego=Date.now();if(!$('hora').hidden){llego=new Date($('hora').value).getTime();if(!llego)return mal('hora','Revisa la hora en que lo trajo.');if(ed.d&&$('hora').value===aLocal(num(ed.d.llego)))llego=num(ed.d.llego)}
- const este=ed,nuevo=!este.d,b=blob,fotoVieja=este.d?.foto,sacar=quitar;
- const d={nombre,tipo:radio('tipo'),kg,precio,pagado,en:radio('en')||este.d?.en||'Olla',enOtro:radio('en')==='Otros'?$('enOtro').value.trim():'',otro:radio('tipo')==='Otros'?$('otro').value.trim():'',lata:$('lata').checked,devuelta:$('lata').checked&&$('devuelta').checked,nota:$('nota').value.trim(),llego};
+ const este=ed,nuevo=!este.d,fotos=[...este.fotos],sobran=[...fotosDe(este.d),...este.nuevas].filter(f=>!fotos.includes(f));
+ const d={nombre,tipo:radio('tipo'),kg,precio,pagado,en:radio('en')||este.d?.en||'Olla',enOtro:radio('en')==='Otros'?$('enOtro').value.trim():'',otro:radio('tipo')==='Otros'?$('otro').value.trim():'',lata:$('lata').checked,devuelta:$('lata').checked&&$('devuelta').checked,nota:$('nota').value.trim(),llego,fotos,foto:fotos[0]||null};
  ocupado=true;$('save').disabled=true;$('save').textContent='Guardando…';
+ este.ok=true; // desde aquí las fotos ya pueden pertenecer a un registro: no se borran al cerrar
  try{const ref=db.doc('pedidos/'+este.id);
-  if(nuevo){este.numero??=await tomaNumero();await espera(ref.set({...d,numero:este.numero,entregado:false,entregadoA:null,foto:null}))}
-  else await espera(ref.update(sacar?{...d,foto:null}:d));
+  if(nuevo){este.numero??=await tomaNumero();await espera(ref.set({...d,numero:este.numero,entregado:false,entregadoA:null}))}
+  else await espera(ref.update(d));
   $('form').close();ultimo=nombre;
   if(nuevo){$('okn').textContent=este.numero;$('okd').textContent=`${que(d)} de ${nombre}, ${kg} kg. ${pagado>=tot?'Pagó todo.':'Debe '+soles(tot-pagado)+'.'}`;$('ok').showModal()}else toast('Cambios guardados');
-  if(b)try{const a=await espera(assets.upload(b,{type:'image/jpeg'}),6e4);await espera(ref.update({foto:a.id}));if(fotoVieja)assets.delete(fotoVieja).catch(()=>{})}catch{toast(`El N.° ${este.numero} se guardó, pero su foto no. Agrégala desde Editar.`)}
-  else if(sacar&&fotoVieja)assets?.delete(fotoVieja).catch(()=>{});
+  borraFotos(sobran);
  }catch(x){$('fe').textContent=fallo(x);$('fe').hidden=false}
  finally{ocupado=false;$('save').disabled=false;$('save').textContent=ed?.d?'Guardar cambios':'Guardar y dar número'}};
 $('del').onclick=async()=>{const b=$('del'),d=ed.d;if(!b.dataset.s){b.dataset.s=1;b.textContent=`Toca otra vez para eliminar el N.° ${d.numero}`;return}
- if(ocupado)return;ocupado=true;try{await espera(db.doc('pedidos/'+d.id).delete());$('form').close();toast(`N.° ${d.numero} eliminado`);if(d.foto)assets?.delete(d.foto).catch(()=>{})}catch(x){$('fe').textContent=fallo(x);$('fe').hidden=false}finally{ocupado=false}};
+ if(ocupado)return;ocupado=true;try{await espera(db.doc('pedidos/'+d.id).delete());$('form').close();toast(`N.° ${d.numero} eliminado`);borraFotos(fotosDe(d))}catch(x){$('fe').textContent=fallo(x);$('fe').hidden=false}finally{ocupado=false}};
 
 /* cobrar y entregar */
 const queda=()=>{const r=$('recibo').value.trim()?leer($('recibo').value):0,s=saldo(caja.d);$('queda').textContent=isNaN(r)?'':r>=s?'Queda pagado todo.':'Quedará debiendo '+soles(s-r)+'.'};
@@ -270,7 +277,7 @@ $('cf').onsubmit=async e=>{e.preventDefault();if(ocupado)return;const{d,entrega}
  ocupado=true;$('cok').disabled=true;try{await espera(db.doc('pedidos/'+d.id).update(u));$('caja').close();toast(entrega?`N.° ${d.numero} entregado`:'Guardado')}catch(x){mal(fallo(x))}finally{ocupado=false;$('cok').disabled=false}};
 
 $('list').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=rows.find(x=>x.id===b.dataset.id);if(!d)return;
- ({foto(){const i=document.querySelector('#foto img');i.src=Local.foto(d.foto);$('foto').showModal()},editar(){abre(d)},entregar(){abreCaja(d,true)},cobrar(){abreCaja(d,false)},
+ ({foto(){const l=fotosDe(d);$('tira').innerHTML=l.map((f,i)=>`<img alt="Foto ${i+1} de ${l.length}" src="${esc(Local.foto(f))}">`).join('');$('cuantas').textContent=l.length>1?l.length+' fotos. Desliza para verlas.':'';$('foto').showModal();$('tira').scrollLeft=0},editar(){abre(d)},entregar(){abreCaja(d,true)},cobrar(){abreCaja(d,false)},
  async volver(){b.disabled=true;try{await espera(db.doc('pedidos/'+d.id).update({entregado:false,entregadoA:null}));toast(`N.° ${d.numero} vuelve a «No entregados»`)}catch(x){b.disabled=false;toast(fallo(x))}}})[b.dataset.a]()};
 $('list').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 $('tabs').onclick=$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;$('q').value='';pinta()}};
@@ -289,13 +296,13 @@ async function start(h){
   if(!s.metadata.fromCache){clearTimeout(reloj);$('stale').hidden=true;$('new').disabled=false}
   if(s.metadata.fromCache&&!rows.length&&!listo)return;
   listo=true;pinta();
-  if(resto&&!s.metadata.fromCache){const r=resto;resto=null;const d=r.edita?rows.find(x=>x.id===r.id):null;if(!r.edita||d){abre(d);if(!d){ed.id=r.id;ed.numero=r.numero}campos.forEach(c=>$(c).value=r.v[c]??'');['tipo','pago','en'].forEach(n=>pon(n,r.v[n]));$('lata').checked=r.v.lata;$('devuelta').checked=r.v.devuelta;verHora(r.v.hora);calcula()}}
+  if(resto&&!s.metadata.fromCache){const r=resto;resto=null;const d=r.edita?rows.find(x=>x.id===r.id):null;if(!r.edita||d){abre(d);if(!d){ed.id=r.id;ed.numero=r.numero}if(Array.isArray(r.fotos)){ed.fotos=r.fotos.filter(f=>Local.foto(f));ed.nuevas=r.nuevas||[];verFotos()}campos.forEach(c=>$(c).value=r.v[c]??'');['tipo','pago','en'].forEach(n=>pon(n,r.v[n]));$('lata').checked=r.v.lata;$('devuelta').checked=r.v.devuelta;verHora(r.v.hora);calcula()}}
  },e=>{clearTimeout(reloj);$('new').disabled=true;aviso('Se perdió la conexión con el registro','Cierra y vuelve a abrir esta página.');console.error(e)});
 }
 // Si Android cierra la app al abrir la cámara, al volver se recupera lo que se estaba escribiendo
-const BK='pavos-borrador',borrador=()=>{try{$('form').open?localStorage.setItem(BK,JSON.stringify({t:Date.now(),form:{id:ed.id,numero:ed.numero,edita:!!ed.d,v:{...Object.fromEntries(campos.map(c=>[c,$(c).value])),tipo:radio('tipo'),pago:radio('pago'),en:radio('en'),lata:$('lata').checked,devuelta:$('devuelta').checked}}})):localStorage.removeItem(BK)}catch{}};
-$('f').addEventListener('input',borrador);$('form').addEventListener('close',borrador);
-let previo={};try{const x=JSON.parse(localStorage.getItem(BK));if(x&&Date.now()-x.t<18e5)previo={form:x.form}}catch{}
+const BK='pavos-borrador',borrador=()=>{try{$('form').open?localStorage.setItem(BK,JSON.stringify({t:Date.now(),form:{id:ed.id,numero:ed.numero,edita:!!ed.d,fotos:ed.fotos,nuevas:ed.nuevas,v:{...Object.fromEntries(campos.map(c=>[c,$(c).value])),tipo:radio('tipo'),pago:radio('pago'),en:radio('en'),lata:$('lata').checked,devuelta:$('devuelta').checked}}})):localStorage.removeItem(BK)}catch{}};
+$('f').addEventListener('input',borrador);$('form').addEventListener('cancel',e=>{if(e.target===$('form')&&($('nombre').value||$('kg').value||ed.fotos.length)){e.preventDefault();toast('Para salir sin guardar, toca Cerrar')}});$('form').addEventListener('close',()=>{borrador();if(!ed.ok)borraFotos(ed.nuevas)});
+let previo={};try{const x=JSON.parse(localStorage.getItem(BK));if(x&&Date.now()-x.t<432e5)previo={form:x.form}}catch{}
 start(previo);
 
 /* copia, resumen e instalación */
